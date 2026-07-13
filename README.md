@@ -4,17 +4,20 @@ A Talend reverse-engineering pack for the intodoc / Nexus documentation harness.
 It turns a scoped Talend export into evidence-traceable interface documentation
 suitable for a rationalisation programme.
 
-## Output (one doc per required output)
+## Output
+
+The primary deliverable is **the client reverse-engineering template (MAS2 Fase 2),
+filled from evidence, one complete template per interface.** The rest are the
+cross-cutting outputs.
 
 | Doc | Purpose |
 |---|---|
-| `01_INTERFACE_OVERVIEW` | Per-interface: source, target, delivery type, trigger, data flow |
-| `02_TECHNICAL_DEPENDENCIES` | External systems, DBs, file shares, APIs, auth/secrets, OTAP config |
-| `03_DATA_MAPPING_AND_TRANSFORMATIONS` | Field mapping, transformations, validation, business rules |
-| `04_BUSINESS_OBJECT_HYPOTHESIS` | Business-object hypothesis with explicit confidence |
-| `05_RISKS_AND_TECH_DEBT` | Risk register, security findings, reliability, tech debt |
-| `06_VALIDATION_QUESTIONS` | Open questions grouped by audience |
-| `07_MANAGEMENT_SUMMARY` | Stakeholder summary, confidence, next actions |
+| `01_INTERFACE_TEMPLATE` | **The filled template**, per interface: integration name, business context, functional requirements, integration patterns, technical implementation, quality requirements, data mapping, interface spec, error handling & monitoring, testing, open items |
+| `02_TECHNICAL_APPENDIX` | Per-job component breakdown, tRunJob call graph, full SQL inventory, full mapping inventory, OTAP variable tables |
+| `03_BUSINESS_OBJECT_HYPOTHESIS` | Business-object hypothesis with explicit confidence |
+| `04_RISKS_AND_TECH_DEBT` | Risk register, security findings, reliability, tech debt |
+| `05_VALIDATION_QUESTIONS` | Open questions grouped by audience |
+| `06_MANAGEMENT_SUMMARY` | Stakeholder summary, confidence, next actions |
 
 ## Design principles
 

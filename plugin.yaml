@@ -1,15 +1,14 @@
 name: vw-reverse-engineering
-version: "1.0.0"
+version: "1.1.0"
 description: >-
-  Reverse-engineering pack for Talend integrations. Produces evidence-traceable
-  interface documentation for a scoped set of jobs: per-interface overview,
-  technical dependencies, data mapping and transformations, a business-object
-  hypothesis with confidence, a risk and technical-debt register, validation
-  questions grouped by audience, and a management summary. Every claim is marked
-  FACT (with source reference), ASSUMPTION (with reasoning), or UNKNOWN /
-  validation question. This is technical discovery for rationalisation, not a
-  one-to-one rebuild blueprint. Modeled on the VolkerWessels reverse-engineering
-  template (MAS2 Fase 2).
+  Reverse-engineering pack for Talend integrations. Produces the filled
+  reverse-engineering template (MAS2 Fase 2 structure) per interface, plus a
+  technical appendix and the cross-cutting outputs: business-object hypothesis
+  with confidence, risk and technical-debt register, validation questions by
+  audience, and a management summary. Every claim is marked FACT (with source
+  reference), ASSUMPTION (with reasoning/confidence), or UNKNOWN / validation
+  question. Technical discovery for rationalisation, not a one-to-one rebuild
+  blueprint.
 
 phases:
   investigation: run
@@ -18,34 +17,31 @@ phases:
   doc_bundles: run
 
 docs:
-  - name: 01_INTERFACE_OVERVIEW
+  # 01 — Eva's reverse-engineering template, filled, one section per interface.
+  - name: 01_INTERFACE_TEMPLATE
     required_sections:
-      - Scope And Interfaces
-      - Interface Summary Table
-      - Per-Interface Detail
-      - Trigger And Invocation
-      - End-to-End Data Flow
-      - Evidence Register
-  - name: 02_TECHNICAL_DEPENDENCIES
+      - Scope And Interfaces In This Document
+      - Integration Name
+      - Contact Information
+      - Business Context And Criticality
+      - Functional Requirements
+      - Integration Patterns
+      - Technical Implementation (IST)
+      - Quality Requirements
+      - Data Mapping
+      - Interface Specification
+      - Error Handling And Monitoring
+      - Testing
+      - Open Items For This Interface
+  # 02 — deep technical reference behind the template.
+  - name: 02_TECHNICAL_APPENDIX
     required_sections:
-      - Dependency Summary
-      - External Systems
-      - Databases
-      - File Shares
-      - APIs And Endpoints
-      - Authentication And Secrets
-      - Environment Configuration (OTAP)
-      - Evidence Register
-  - name: 03_DATA_MAPPING_AND_TRANSFORMATIONS
-    required_sections:
-      - Mapping Overview
-      - Field-to-Field Mapping
-      - Transformations And Expressions
-      - Validation Rules
-      - Business Rules
-      - Conditional Routing And Enrichment
-      - Evidence Register
-  - name: 04_BUSINESS_OBJECT_HYPOTHESIS
+      - tRunJob Call Graph
+      - Per-Job Component Breakdown
+      - SQL Inventory
+      - Mapping And Transformation Inventory
+      - OTAP Context Variables
+  - name: 03_BUSINESS_OBJECT_HYPOTHESIS
     required_sections:
       - Hypothesis
       - Confidence And Reasoning
@@ -53,7 +49,7 @@ docs:
       - Alternative Interpretations
       - What Would Raise Confidence
       - Validation Questions
-  - name: 05_RISKS_AND_TECH_DEBT
+  - name: 04_RISKS_AND_TECH_DEBT
     required_sections:
       - Risk Summary
       - Risk Register
@@ -61,14 +57,14 @@ docs:
       - Reliability And Error Handling
       - Technical Debt
       - Evidence Register
-  - name: 06_VALIDATION_QUESTIONS
+  - name: 05_VALIDATION_QUESTIONS
     required_sections:
       - How To Use This List
       - Business
       - Application Management
       - Integration Team
       - Architecture And Security
-  - name: 07_MANAGEMENT_SUMMARY
+  - name: 06_MANAGEMENT_SUMMARY
     required_sections:
       - Overview
       - Key Insights
@@ -91,46 +87,41 @@ quality_gates:
     - component
     - context
   required_sections:
-    01_INTERFACE_OVERVIEW:
-      - Interface Summary Table
-      - Per-Interface Detail
-      - Trigger And Invocation
-      - Evidence Register
-    02_TECHNICAL_DEPENDENCIES:
-      - External Systems
-      - Authentication And Secrets
-      - Environment Configuration (OTAP)
-      - Evidence Register
-    03_DATA_MAPPING_AND_TRANSFORMATIONS:
-      - Field-to-Field Mapping
-      - Transformations And Expressions
-      - Business Rules
-      - Evidence Register
-    04_BUSINESS_OBJECT_HYPOTHESIS:
+    01_INTERFACE_TEMPLATE:
+      - Business Context And Criticality
+      - Technical Implementation (IST)
+      - Data Mapping
+      - Interface Specification
+      - Error Handling And Monitoring
+      - Open Items For This Interface
+    02_TECHNICAL_APPENDIX:
+      - Per-Job Component Breakdown
+      - SQL Inventory
+      - OTAP Context Variables
+    03_BUSINESS_OBJECT_HYPOTHESIS:
       - Hypothesis
       - Confidence And Reasoning
       - Validation Questions
-    05_RISKS_AND_TECH_DEBT:
+    04_RISKS_AND_TECH_DEBT:
       - Risk Register
       - Security Findings
       - Evidence Register
-    06_VALIDATION_QUESTIONS:
+    05_VALIDATION_QUESTIONS:
       - Business
       - Application Management
       - Integration Team
       - Architecture And Security
-    07_MANAGEMENT_SUMMARY:
+    06_MANAGEMENT_SUMMARY:
       - Key Insights
       - Confidence And Limitations
       - Recommended Next Actions
   min_doc_bytes:
-    01_INTERFACE_OVERVIEW: 3000
-    02_TECHNICAL_DEPENDENCIES: 2500
-    03_DATA_MAPPING_AND_TRANSFORMATIONS: 2500
-    04_BUSINESS_OBJECT_HYPOTHESIS: 1500
-    05_RISKS_AND_TECH_DEBT: 2500
-    06_VALIDATION_QUESTIONS: 1200
-    07_MANAGEMENT_SUMMARY: 1500
+    01_INTERFACE_TEMPLATE: 6000
+    02_TECHNICAL_APPENDIX: 3000
+    03_BUSINESS_OBJECT_HYPOTHESIS: 1500
+    04_RISKS_AND_TECH_DEBT: 2500
+    05_VALIDATION_QUESTIONS: 1200
+    06_MANAGEMENT_SUMMARY: 1500
 
 steps:
   - id: generate_docs
