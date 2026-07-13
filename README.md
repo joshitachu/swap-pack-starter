@@ -6,18 +6,20 @@ suitable for a rationalisation programme.
 
 ## Output
 
-The primary deliverable is **the client reverse-engineering template (MAS2 Fase 2),
-filled from evidence, one complete template per interface.** The rest are the
-cross-cutting outputs.
+Exactly one deliverable: **the client reverse-engineering template (MAS2 Fase 2),
+filled from evidence, one complete template per interface in the scanned project.**
 
 | Doc | Purpose |
 |---|---|
-| `01_INTERFACE_TEMPLATE` | **The filled template**, per interface: integration name, business context, functional requirements, integration patterns, technical implementation, quality requirements, data mapping, interface spec, error handling & monitoring, testing, open items |
-| `02_TECHNICAL_APPENDIX` | Per-job component breakdown, tRunJob call graph, full SQL inventory, full mapping inventory, OTAP variable tables |
-| `03_BUSINESS_OBJECT_HYPOTHESIS` | Business-object hypothesis with explicit confidence |
-| `04_RISKS_AND_TECH_DEBT` | Risk register, security findings, reliability, tech debt |
-| `05_VALIDATION_QUESTIONS` | Open questions grouped by audience |
-| `06_MANAGEMENT_SUMMARY` | Stakeholder summary, confidence, next actions |
+| `01_INTERFACE_TEMPLATE` | **The filled template**, per interface: integration name, contact info, business context & criticality, functional requirements, integration patterns, technical implementation, quality requirements, data mapping, interface specification, error handling & monitoring, testing, open items |
+
+Security, risks, SQL, field mapping, and per-interface open questions are captured
+*inside* the template (under Quality Requirements, Error Handling & Monitoring,
+Interface Specification, Data Mapping, and Open Items) — there are no separate docs.
+
+To get one template document per interface, scan one interface per project (its
+entry-point job plus its tRunJob call tree, with the context groups and
+connections it references) and run the pack once per scan.
 
 ## Design principles
 

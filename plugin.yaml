@@ -1,14 +1,13 @@
 name: vw-reverse-engineering
-version: "1.1.0"
+version: "1.2.0"
 description: >-
-  Reverse-engineering pack for Talend integrations. Produces the filled
-  reverse-engineering template (MAS2 Fase 2 structure) per interface, plus a
-  technical appendix and the cross-cutting outputs: business-object hypothesis
-  with confidence, risk and technical-debt register, validation questions by
-  audience, and a management summary. Every claim is marked FACT (with source
-  reference), ASSUMPTION (with reasoning/confidence), or UNKNOWN / validation
-  question. Technical discovery for rationalisation, not a one-to-one rebuild
-  blueprint.
+  Reverse-engineering pack for Talend integrations. Produces exactly one
+  deliverable: the filled reverse-engineering template (MAS2 Fase 2 structure),
+  one complete template per interface in the scanned project. Every claim is
+  marked FACT (with source reference), ASSUMPTION (with reasoning/confidence),
+  or UNKNOWN / validation question. Technical discovery for rationalisation,
+  not a one-to-one rebuild blueprint. Scan one interface per project to get one
+  template document per interface.
 
 phases:
   investigation: run
@@ -17,7 +16,8 @@ phases:
   doc_bundles: run
 
 docs:
-  # 01 — Eva's reverse-engineering template, filled, one section per interface.
+  # The ONLY output: Eva's reverse-engineering template, filled from evidence,
+  # one complete template per interface in scope.
   - name: 01_INTERFACE_TEMPLATE
     required_sections:
       - Scope And Interfaces In This Document
@@ -33,44 +33,6 @@ docs:
       - Error Handling And Monitoring
       - Testing
       - Open Items For This Interface
-  # 02 — deep technical reference behind the template.
-  - name: 02_TECHNICAL_APPENDIX
-    required_sections:
-      - tRunJob Call Graph
-      - Per-Job Component Breakdown
-      - SQL Inventory
-      - Mapping And Transformation Inventory
-      - OTAP Context Variables
-  - name: 03_BUSINESS_OBJECT_HYPOTHESIS
-    required_sections:
-      - Hypothesis
-      - Confidence And Reasoning
-      - Supporting Evidence
-      - Alternative Interpretations
-      - What Would Raise Confidence
-      - Validation Questions
-  - name: 04_RISKS_AND_TECH_DEBT
-    required_sections:
-      - Risk Summary
-      - Risk Register
-      - Security Findings
-      - Reliability And Error Handling
-      - Technical Debt
-      - Evidence Register
-  - name: 05_VALIDATION_QUESTIONS
-    required_sections:
-      - How To Use This List
-      - Business
-      - Application Management
-      - Integration Team
-      - Architecture And Security
-  - name: 06_MANAGEMENT_SUMMARY
-    required_sections:
-      - Overview
-      - Key Insights
-      - Risks Worth Attention
-      - Confidence And Limitations
-      - Recommended Next Actions
 
 validation:
   unknown_policy: explicit
@@ -94,34 +56,8 @@ quality_gates:
       - Interface Specification
       - Error Handling And Monitoring
       - Open Items For This Interface
-    02_TECHNICAL_APPENDIX:
-      - Per-Job Component Breakdown
-      - SQL Inventory
-      - OTAP Context Variables
-    03_BUSINESS_OBJECT_HYPOTHESIS:
-      - Hypothesis
-      - Confidence And Reasoning
-      - Validation Questions
-    04_RISKS_AND_TECH_DEBT:
-      - Risk Register
-      - Security Findings
-      - Evidence Register
-    05_VALIDATION_QUESTIONS:
-      - Business
-      - Application Management
-      - Integration Team
-      - Architecture And Security
-    06_MANAGEMENT_SUMMARY:
-      - Key Insights
-      - Confidence And Limitations
-      - Recommended Next Actions
   min_doc_bytes:
     01_INTERFACE_TEMPLATE: 6000
-    02_TECHNICAL_APPENDIX: 3000
-    03_BUSINESS_OBJECT_HYPOTHESIS: 1500
-    04_RISKS_AND_TECH_DEBT: 2500
-    05_VALIDATION_QUESTIONS: 1200
-    06_MANAGEMENT_SUMMARY: 1500
 
 steps:
   - id: generate_docs
