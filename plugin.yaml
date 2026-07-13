@@ -50,11 +50,17 @@ quality_gates:
     - context
   required_sections:
     01_INTERFACE_TEMPLATE:
+      - Integration Name
+      - Contact Information
       - Business Context And Criticality
+      - Functional Requirements
+      - Integration Patterns
       - Technical Implementation (IST)
+      - Quality Requirements
       - Data Mapping
       - Interface Specification
       - Error Handling And Monitoring
+      - Testing
       - Open Items For This Interface
   min_doc_bytes:
     01_INTERFACE_TEMPLATE: 6000
