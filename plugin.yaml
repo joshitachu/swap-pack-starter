@@ -1,6 +1,15 @@
-name: swap-pack-starter
-version: 0.1.0
-description: Starter Swap Pack for customizing IntoData documentation output with local AI tools.
+name: vw-reverse-engineering
+version: "1.0.0"
+description: >-
+  Reverse-engineering pack for Talend integrations. Produces evidence-traceable
+  interface documentation for a scoped set of jobs: per-interface overview,
+  technical dependencies, data mapping and transformations, a business-object
+  hypothesis with confidence, a risk and technical-debt register, validation
+  questions grouped by audience, and a management summary. Every claim is marked
+  FACT (with source reference), ASSUMPTION (with reasoning), or UNKNOWN /
+  validation question. This is technical discovery for rationalisation, not a
+  one-to-one rebuild blueprint. Modeled on the VolkerWessels reverse-engineering
+  template (MAS2 Fase 2).
 
 phases:
   investigation: run
@@ -9,31 +18,119 @@ phases:
   doc_bundles: run
 
 docs:
-  - name: 01_SYSTEM_OVERVIEW
+  - name: 01_INTERFACE_OVERVIEW
     required_sections:
-      - Purpose
-      - Main Components
-      - Integration Flow
-      - Evidence Notes
-  - name: 02_INTEGRATION_INVENTORY
+      - Scope And Interfaces
+      - Interface Summary Table
+      - Per-Interface Detail
+      - Trigger And Invocation
+      - End-to-End Data Flow
+      - Evidence Register
+  - name: 02_TECHNICAL_DEPENDENCIES
     required_sections:
-      - Inventory
-      - Interfaces
-      - Data Objects
-      - Evidence Notes
-  - name: 03_OPERATIONS_PLAYBOOK
+      - Dependency Summary
+      - External Systems
+      - Databases
+      - File Shares
+      - APIs And Endpoints
+      - Authentication And Secrets
+      - Environment Configuration (OTAP)
+      - Evidence Register
+  - name: 03_DATA_MAPPING_AND_TRANSFORMATIONS
     required_sections:
-      - Runtime Behavior
-      - Failure Modes
-      - Operational Checks
-      - Evidence Notes
+      - Mapping Overview
+      - Field-to-Field Mapping
+      - Transformations And Expressions
+      - Validation Rules
+      - Business Rules
+      - Conditional Routing And Enrichment
+      - Evidence Register
+  - name: 04_BUSINESS_OBJECT_HYPOTHESIS
+    required_sections:
+      - Hypothesis
+      - Confidence And Reasoning
+      - Supporting Evidence
+      - Alternative Interpretations
+      - What Would Raise Confidence
+      - Validation Questions
+  - name: 05_RISKS_AND_TECH_DEBT
+    required_sections:
+      - Risk Summary
+      - Risk Register
+      - Security Findings
+      - Reliability And Error Handling
+      - Technical Debt
+      - Evidence Register
+  - name: 06_VALIDATION_QUESTIONS
+    required_sections:
+      - How To Use This List
+      - Business
+      - Application Management
+      - Integration Team
+      - Architecture And Security
+  - name: 07_MANAGEMENT_SUMMARY
+    required_sections:
+      - Overview
+      - Key Insights
+      - Risks Worth Attention
+      - Confidence And Limitations
+      - Recommended Next Actions
+
+validation:
+  unknown_policy: explicit
+  mode: blocking
 
 quality_gates:
   mode: blocking
+  required_terms:
+    - FACT
+    - ASSUMPTION
+    - VALIDATION QUESTION
+  required_evidence_terms:
+    - file
+    - component
+    - context
+  required_sections:
+    01_INTERFACE_OVERVIEW:
+      - Interface Summary Table
+      - Per-Interface Detail
+      - Trigger And Invocation
+      - Evidence Register
+    02_TECHNICAL_DEPENDENCIES:
+      - External Systems
+      - Authentication And Secrets
+      - Environment Configuration (OTAP)
+      - Evidence Register
+    03_DATA_MAPPING_AND_TRANSFORMATIONS:
+      - Field-to-Field Mapping
+      - Transformations And Expressions
+      - Business Rules
+      - Evidence Register
+    04_BUSINESS_OBJECT_HYPOTHESIS:
+      - Hypothesis
+      - Confidence And Reasoning
+      - Validation Questions
+    05_RISKS_AND_TECH_DEBT:
+      - Risk Register
+      - Security Findings
+      - Evidence Register
+    06_VALIDATION_QUESTIONS:
+      - Business
+      - Application Management
+      - Integration Team
+      - Architecture And Security
+    07_MANAGEMENT_SUMMARY:
+      - Key Insights
+      - Confidence And Limitations
+      - Recommended Next Actions
   min_doc_bytes:
-    01_SYSTEM_OVERVIEW: 1200
-    02_INTEGRATION_INVENTORY: 1200
-    03_OPERATIONS_PLAYBOOK: 1200
+    01_INTERFACE_OVERVIEW: 3000
+    02_TECHNICAL_DEPENDENCIES: 2500
+    03_DATA_MAPPING_AND_TRANSFORMATIONS: 2500
+    04_BUSINESS_OBJECT_HYPOTHESIS: 1500
+    05_RISKS_AND_TECH_DEBT: 2500
+    06_VALIDATION_QUESTIONS: 1200
+    07_MANAGEMENT_SUMMARY: 1500
 
 steps:
   - id: generate_docs

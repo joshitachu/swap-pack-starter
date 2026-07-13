@@ -1,47 +1,53 @@
-# Swap Pack Starter
+# VW Reverse Engineering Pack
 
-This repository is a starter kit for an IntoData Swap Pack.
+A Talend reverse-engineering pack for the intodoc / Nexus documentation harness.
+It turns a scoped Talend export into evidence-traceable interface documentation
+suitable for a rationalisation programme.
 
-A Swap Pack controls how project documentation is generated. The platform uses
-the runtime pack files during generation, while the authoring files help a human
-and an AI coding assistant customize the pack safely.
+## Output (one doc per required output)
 
-This starter is intended to be published as a public GitHub template repository.
-Admins can clone it, create a branch, tune the prompts with Codex or Claude, and
-then either push that branch or upload a ZIP through the IntoData dashboard.
+| Doc | Purpose |
+|---|---|
+| `01_INTERFACE_OVERVIEW` | Per-interface: source, target, delivery type, trigger, data flow |
+| `02_TECHNICAL_DEPENDENCIES` | External systems, DBs, file shares, APIs, auth/secrets, OTAP config |
+| `03_DATA_MAPPING_AND_TRANSFORMATIONS` | Field mapping, transformations, validation, business rules |
+| `04_BUSINESS_OBJECT_HYPOTHESIS` | Business-object hypothesis with explicit confidence |
+| `05_RISKS_AND_TECH_DEBT` | Risk register, security findings, reliability, tech debt |
+| `06_VALIDATION_QUESTIONS` | Open questions grouped by audience |
+| `07_MANAGEMENT_SUMMARY` | Stakeholder summary, confidence, next actions |
 
-## Runtime Files
+## Design principles
 
-- `plugin.yaml` defines the pack name, version, generation phases, document set,
-  quality gates, and runner steps.
-- `prompts/investigation.md` guides evidence investigation.
-- `prompts/phase2.md` guides group analysis.
-- `prompts/scorecard.md` guides quality and risk scoring.
-- `prompts/phase3.md` guides document writing.
-- `prompts/docs/*.md` gives per-document instructions.
-- `examples/*.md` gives style and structure examples.
+- **Evidence discipline**: every claim is marked `[FACT]` (with a
+  `(file, component)` source reference), `[ASSUMPTION]` (with reasoning and
+  confidence), or `[VALIDATION QUESTION]` (with an audience). Enforced by the
+  `required_terms` quality gate.
+- **`unknown_policy: explicit`**: sections that cannot be filled from the source
+  must say `UNKNOWN` and raise a validation question rather than fabricate.
+- **No runtime invention**: throughput, error rates, real schedules, and
+  monitoring thresholds are absent from a Talend export and are recorded as
+  validation questions, not estimated.
+- **No secret leakage**: credential variable names are kept, values never
+  reproduced; a cleartext secret becomes a risk-register finding.
 
-## Authoring Files
+## How to run
 
-- `AGENTS.md` tells AI coding agents how to work in this pack.
-- `.codex/skills/tune-swap-pack/SKILL.md` gives Codex a local tuning workflow.
-- `.claude/commands/tune-pack.md` gives Claude Code a similar workflow.
+1. Scan the scoped Talend project with intodoc
+   (`intodoc scan <project> --platform talend`).
+2. Register/select this pack in the Nexus dashboard (or point the harness at this
+   pack directory) and generate documentation for the scanned project.
+3. Review against source; unfilled items surface as `UNKNOWN` + validation
+   questions.
 
-The platform treats these authoring files as text. It does not execute local
-skills, commands, or scripts from an uploaded pack.
+## Scoping note
 
-## Customize
+The harness analyses whatever is in the scanned project. To keep the deliverable
+to a specific set of interfaces (e.g. the Werkorder interfaces), scan a scoped
+export containing only those job call-trees and their referenced context groups
+and connections, rather than the full multi-project export.
 
-1. Edit `plugin.yaml` when the document set, phase behavior, or quality gates
-   should change.
-2. Edit `prompts/phase2.md` when analysis is missing the facts you want.
-3. Edit `prompts/phase3.md` when the writing style or evidence rules should
-   change across all docs.
-4. Edit `prompts/docs/*.md` when one document needs specific sections or focus.
-5. Update `version` in `plugin.yaml` before uploading a new release.
+## Provenance
 
-## Upload
-
-Zip this directory with `plugin.yaml` at the zip root, then upload it in the
-dashboard under Swap Packs. You can also push the pack to GitHub and register
-the repository URL from the dashboard.
+Modeled on the VolkerWessels reverse-engineering template (MAS2 Fase 2) and the
+seven required outputs defined for the Werkorder POC. Structurally based on the
+Talend-to-Azure swap pack.
