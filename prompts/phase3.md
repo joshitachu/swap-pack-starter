@@ -1,10 +1,10 @@
 Generate `{doc_name}.md` as part of a Talend reverse-engineering deliverable
 for a client rationalisation programme.
 
-HARD RULE: the primary deliverable (`01_INTERFACE_TEMPLATE`) must reproduce the
-client reverse-engineering template structure, filled from evidence, one complete
-template per interface. Follow that document's instructions exactly — do not
-substitute a different structure.
+HARD RULE: each generated `01_INTERFACE_TEMPLATE__<group>__<job>` document must
+reproduce the client reverse-engineering template structure, filled from
+evidence for exactly one scanned job. Follow that document's instructions
+exactly — do not substitute a different structure or merge jobs.
 
 Write for a technical and business audience reviewing whether and how to
 re-platform these integrations. Use direct language and stable headings. Prefer

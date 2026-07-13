@@ -6,20 +6,20 @@ suitable for a rationalisation programme.
 
 ## Output
 
-Exactly one deliverable: **the client reverse-engineering template (MAS2 Fase 2),
-filled from evidence, one complete template per interface in the scanned project.**
+The pack produces one client reverse-engineering template (MAS2 Fase 2) per
+scanned Talend job, filled from evidence.
 
 | Doc | Purpose |
 |---|---|
-| `01_INTERFACE_TEMPLATE` | **The filled template**, per interface: integration name, contact info, business context & criticality, functional requirements, integration patterns, technical implementation, quality requirements, data mapping, interface specification, error handling & monitoring, testing, open items |
+| `01_INTERFACE_TEMPLATE__<group>__<job>` | **The filled template**, per job: integration name, contact info, business context & criticality, functional requirements, integration patterns, technical implementation, quality requirements, data mapping, interface specification, error handling & monitoring, testing, open items |
 
 Security, risks, SQL, field mapping, and per-interface open questions are captured
 *inside* the template (under Quality Requirements, Error Handling & Monitoring,
 Interface Specification, Data Mapping, and Open Items) — there are no separate docs.
 
-To get one template document per interface, scan one interface per project (its
-entry-point job plus its tRunJob call tree, with the context groups and
-connections it references) and run the pack once per scan.
+Each generated filename includes the scanned job's group and name. A job's
+`tRunJob` dependencies may be described as dependencies, but each scanned job
+still receives its own document.
 
 ## Design principles
 

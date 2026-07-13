@@ -5,13 +5,11 @@ cannot be filled. Never omit a heading. If a sub-section cannot be answered from
 the scanned evidence, keep its heading and write `UNKNOWN` followed by a
 `[VALIDATION QUESTION — <audience>]`. Never invent content to fill a gap.
 
-Produce one complete filled template for each subject in the scanned project:
-- Per-interface scoping: the subject is each externally-triggered entry point (a
-  REST service job, a route, or a scheduled entry) with its tRunJob call tree.
-- Per-job scoping (project contains a single Talend job): the subject is that one
-  job — document it directly even if it is a child/worker job; note its role
-  ("invoked via tRunJob by <parent>") where evidenced, and still fill every
-  chapter for it.
+Produce one complete filled template for each scanned Talend job. The subject is
+that one job, including its entry point and directly evidenced dependencies.
+Document child/worker jobs directly as their own files; note their role
+("invoked via tRunJob by <parent>") where evidenced. Never merge multiple jobs
+into one template.
 Begin with "Scope And Interfaces In This Document" listing the subject(s), then
 repeat the full template below for each under a level-2 heading naming it.
 
