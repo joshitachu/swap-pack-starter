@@ -4,12 +4,19 @@ below exactly, in this order, with these headings. Do not invent a different
 structure and do not drop chapters — if a chapter cannot be filled from
 evidence, keep the heading and write `UNKNOWN` + a validation question under it.
 
-Produce one complete filled template PER INTERFACE in scope. An "interface" is
-an externally-triggered entry point (a REST service job, a route, or a
-scheduled/standalone entry) together with its tRunJob call tree. Start with a
-short section "Scope And Interfaces In This Document" listing the interfaces you
-are documenting, then repeat the full template below for each one under a level-2
-heading naming that interface.
+Produce one complete filled template for each subject in the scanned project.
+The subject depends on how the project was scoped:
+- Per-interface scoping: the subject is each externally-triggered entry point (a
+  REST service job, a route, or a scheduled entry) together with its tRunJob
+  call tree.
+- Per-job scoping (the project contains a single Talend job): the subject is that
+  one job — document it directly, even if it is a child/worker job that is not an
+  entry point on its own. Note its role (e.g. "invoked via tRunJob by <parent>")
+  where evidenced, but do not treat "not an entry point" as a reason to leave the
+  template thin.
+Start with a short section "Scope And Interfaces In This Document" listing the
+subject(s) you are documenting, then repeat the full template below for each one
+under a level-2 heading naming it.
 
 Evidence marking (mandatory on every material claim):
 - **[FACT]** — observed in source; add `(job_file, component)` reference.
