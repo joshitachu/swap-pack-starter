@@ -44,10 +44,14 @@ a cleartext secret is a finding.
 #### Functional Description
 #### User Objectives / Business Goals
 #### Process Description (Preferably BPMN or Similar)
-- Describe the process; ASCII/mermaid flow. State no formal BPMN exists in the export.
+- Describe the process, then render a flow as a fenced ```mermaid `flowchart TD`
+  block (nodes = components, edges = connectors). NEVER use ASCII-art diagrams.
+  State no formal BPMN exists in the export.
 #### Standard Scenarios (Happy Flow)
 #### Sequence Diagram (Happy Flow)
-- ASCII/mermaid sequence of components/systems.
+- Render a fenced ```mermaid `sequenceDiagram` block with participants
+  (caller, this job, file system, external systems, databases) and ordered
+  messages. NEVER use ASCII-art diagrams.
 #### Trigger Mechanism
 - Trigger type, frequency, source, conditions/filters, environment differences.
   No schedule in a Talend export -> validation questions for frequency/volume.
@@ -112,7 +116,7 @@ a cleartext secret is a finding.
 ### Error Handling And Monitoring
 #### Error Scenarios (Error Flow)
 #### Sequence Diagram (Error Flow)
-- ASCII/mermaid, or state none exists.
+- A fenced ```mermaid diagram of the error path, or state none exists. NEVER ASCII-art.
 #### Retry Mechanisms
 #### Known Error Messages
 - In-code messages/codes as FACT; historical patterns as validation question.
