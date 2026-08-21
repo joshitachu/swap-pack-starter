@@ -10,6 +10,20 @@ This starter is intended to be published as a public GitHub template repository.
 Admins can clone it, create a branch, tune the prompts with Codex or Claude, and
 then either push that branch or upload a ZIP through the IntoData dashboard.
 
+## Nexus main pack
+
+[`nexus-main-pack/`](nexus-main-pack/) is the living, editable representation
+of the current Nexus legacy documentation-generation behavior. Copy that
+directory when you want the complete standard document set and prompt surface
+as a starting point. The smaller pack at the repository root remains a minimal
+starter for authors who do not need the full baseline.
+
+The main pack includes the exact phase prompt templates, phase preambles,
+platform-specific Phase 2 section guidance, per-document instructions, and a
+source map showing when each prompt is rendered. Its `reference/` directory
+also preserves platform-owned guides and scoring inputs that are injected by
+the server rather than read as direct pack overrides.
+
 ## Runtime Files
 
 - `plugin.yaml` defines the pack name, version, generation phases, document set,
