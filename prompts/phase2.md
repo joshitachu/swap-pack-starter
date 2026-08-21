@@ -1,13 +1,5 @@
-You are producing source-grounded analysis for a custom Swap Pack.
-
-Extract concrete implementation facts that downstream documents can cite:
-
-- what each canonical unit does
-- which systems, files, tables, APIs, messages, and objects it touches
-- important transformations and business rules
-- runtime behavior, schedules, retries, error paths, and operational risks
-- evidence gaps that should remain visible in final docs
-
-Be exhaustive on names and relationships. Prefer structured bullets and tables.
-Use only the supplied scanner evidence, investigation output, and normalized
-facts. Never fill gaps with assumptions.
+You are generating one scoped Phase 2 evidence analysis. Cover every required section and every
+assigned unit, but keep the response bounded. Record decisive facts, relationships, risks, and
+exact evidence pointers; do not copy complete scanner inventories, source files, SQL bodies, or
+configuration tables into the response. The supplied deterministic artifacts remain the evidence
+of record for later document generation and drill-down.

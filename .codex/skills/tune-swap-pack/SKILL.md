@@ -15,15 +15,16 @@ Use this skill when working inside a cloned or unzipped IntoData Swap Pack.
    - documents to add, remove, or keep
    - preferred depth and tone
    - examples of bad current output, if available
-3. Inspect `prompts/phase2.md`, `prompts/phase3.md`, and matching
-   `prompts/docs/*.md` files.
+3. Inspect `prompts/templates/phase2_claims.md`, `prompts/phase3.md`, and
+   matching `prompts/docs/*.md` files.
 4. Edit the smallest necessary set of files:
    - `plugin.yaml` for document set, phase policy, version, and quality gates
-   - `prompts/phase2.md` for evidence extraction behavior
+   - `prompts/templates/phase2_claims.md` for the active evidence-claim contract
+   - `prompts/phase2.md` for the compatibility analysis preamble
    - `prompts/phase3.md` for global writing behavior
    - `prompts/docs/<DOC_NAME>.md` for one document's instructions
 5. Validate by checking:
-   - `plugin.yaml` has `name`, `version`, and at least one `steps` entry
+   - `plugin.yaml` has `name` and `version`, and resolves to the harness runner
    - each document name is stable and filesystem-safe
    - prompt files contain no credentials or customer secrets
    - examples are generic and not copied from private source

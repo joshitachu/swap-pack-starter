@@ -1,40 +1,22 @@
-# AGENTS.md - Swap Pack Authoring
+# AGENTS.md - Nexus Main Pack
 
-You are editing an IntoData Swap Pack. Keep changes focused on documentation
-generation behavior.
+This directory is the canonical editable foundation for Nexus legacy documentation generation.
 
-## Goals
+## Rules
 
-- Help the admin tune generated documentation for a specific audience.
-- Keep the pack valid for upload to the IntoData dashboard.
-- Preserve factual grounding: prompts must tell models to use supplied scanner
-  evidence and to avoid inventing systems, fields, credentials, routes, or
-  runtime behavior.
+- Keep `plugin.yaml` valid and uploadable.
+- Preserve evidence grounding and explicit uncertainty.
+- Never add customer source, credentials, secrets, tokens, private URLs, or generated customer documents.
+- Treat `prompts/templates/` as full low-level prompt replacements.
+- Treat `prompts/docs/` as document-specific instructions.
+- Keep `reference/` synchronized with the corresponding Nexus source when updating the baseline.
+- Increment the manifest version when runtime prompt behavior changes.
 
-## Pack Contract
+## Validation
 
-- `plugin.yaml` is the runtime manifest. It must remain valid YAML.
-- Each `docs[].name` in `plugin.yaml` may have a matching prompt file at
-  `prompts/docs/<DOC_NAME>.md`.
-- `prompts/phase2.md` changes what facts are extracted into analysis.
-- `prompts/phase3.md` changes how final documents are written.
-- `examples/*.md` are style examples only. They must not contain customer
-  secrets or copied client source.
+Before publishing:
 
-## Safety Rules
-
-- Do not add credentials, tokens, private keys, passwords, or raw customer
-  secrets to this pack.
-- Do not add executable hooks that the server would need to run.
-- Keep generated Markdown ASCII-only unless the target customer explicitly
-  requires another character set.
-- Prefer small, explicit prompt changes over broad rewrites.
-
-## Suggested AI Workflow
-
-1. Ask the admin who the documentation is for and what decision it should help.
-2. Inspect `plugin.yaml`, `prompts/`, and `examples/`.
-3. Change the smallest set of files that controls the requested behavior.
-4. Check that `plugin.yaml` still has `name`, `version`, `steps`, and valid
-   `docs` entries.
-5. Summarize exactly which generated documents should change.
+1. Parse `plugin.yaml` with the Nexus `PluginPackManifest` schema.
+2. Verify every declared document has a matching prompt in `prompts/docs/`.
+3. Verify every `${SLOT}` in copied templates is supplied by the Nexus renderer.
+4. Review the Git diff for customer data or secrets.

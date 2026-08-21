@@ -1,43 +1,203 @@
-name: swap-pack-starter
-version: 0.1.0
-description: Starter Swap Pack for customizing IntoData documentation output with local AI tools.
+# nexus-main-pack -- the standard Nexus documentation set, in pack form.
+#
+# Snapshot of the live custom harness on 2026-08-21. Edit this living pack and
+# increment its version when the intended foundation behavior changes.
+#
+# This is the no-pack behavior expressed as editable pack source. Runtime
+# activation remains server-owned; publishing this directory does not by
+# itself replace the no-pack code path.
+#
+# To make your own: register this branch, or copy it, then delete the
+# documents you do not want and trim `lens.sections.declare` to match.
+# Every section you remove is analysis budget you stop spending.
 
+name: nexus-main-pack
+version: 1.0.0
+
+# Required for a branch of the pack repository to be registerable: the
+# governance config matches this against the trusted source's provenance,
+# and discovery skips any branch whose manifest does not declare it.
+certification:
+  provenance: swap-pack-starter
+description: >
+  The standard Nexus documentation set -- what a run produces when no pack
+  is selected -- expressed as a pack so it can be read and forked.
+
+# Every phase runs. This is the most expensive configuration there is --
+# a focused pack almost always wants investigation: skip and
+# analysis: bounded instead.
 phases:
   investigation: run
   analysis: run
-  scorecard: run
+  scorecard: skip          # MCP_DOCGEN_LLM_SCORECARD_ENABLED, default off
   doc_bundles: run
 
+lens:
+  sections:
+    # `extend` and the built-in list are the same thing, so this block is a
+    # no-op by construction -- which is the point: it shows you the contract.
+    # Switch to `replace` and delete lines to narrow the analysis.
+    mode: extend
+    declare:
+      - id: COMPONENTS
+      - id: EXECUTION_FLOW
+      - id: DATA_FLOWS
+      - id: TRANSFORMATION_DETAIL
+      - id: BUSINESS_RULES
+      - id: SCHEMA_DICTIONARY
+      - id: EXTERNAL_SYSTEMS
+      - id: ERROR_HANDLING
+      - id: ENVIRONMENT_CONFIG
+      - id: SCHEDULING
+      - id: NAMING_PATTERNS
+      - id: CROSS_GROUP_REFS
+      - id: RISK_FLAGS
+      - id: SOURCE_SQL
+      - id: CUSTOM_CODE
+      - id: ESB_ROUTES
+
+  # `lens.requirements` is deliberately ABSENT. It replaces the platform
+  # evidence contract, and that contract is per-platform -- one string
+  # here would apply Talend's requirements to a Workato run. Leaving it
+  # out keeps the real per-platform text, which is what this pack is
+  # mirroring. Set it only when you want to override all platforms.
+
+# 10 standard documents, from data/doc_catalog.yaml. Each document's
+# `phase2_sections` is the analysis routed into its evidence bundle.
 docs:
-  - name: 01_SYSTEM_OVERVIEW
+  - name: 00_AGENT_BRIEF
+    phase2_sections:
+      - EXTERNAL_SYSTEMS
+      - ENVIRONMENT_CONFIG
+      - NAMING_PATTERNS
+      - RISK_FLAGS
     required_sections:
-      - Purpose
-      - Main Components
-      - Integration Flow
-      - Evidence Notes
-  - name: 02_INTEGRATION_INVENTORY
+      - Project Orientation
+      - Documentation Map
+      - Onboarding
+      - Common Tasks
+      - Known Traps
+      - Glossary
+
+  - name: 01_ARCHITECTURE_MAP
+    phase2_sections:
+      - EXECUTION_FLOW
+      - DATA_FLOWS
+      - CROSS_GROUP_REFS
+      - EXTERNAL_SYSTEMS
     required_sections:
-      - Inventory
-      - Interfaces
-      - Data Objects
-      - Evidence Notes
-  - name: 03_OPERATIONS_PLAYBOOK
+      - Topology
+      - Entry Points
+      - Dependencies
+      - Boundaries
+
+  - name: 02_COMPONENT_INVENTORY
+    phase2_sections:
+      - COMPONENTS
+      - SCHEMA_DICTIONARY
+      - NAMING_PATTERNS
+      - EXTERNAL_SYSTEMS
     required_sections:
-      - Runtime Behavior
-      - Failure Modes
-      - Operational Checks
-      - Evidence Notes
+      - Canonical Unit Inventory
+      - Source Artifacts
+      - Components
+      - Dependencies
+      - Scanner-Limited Evidence
 
-quality_gates:
-  mode: blocking
-  min_doc_bytes:
-    01_SYSTEM_OVERVIEW: 1200
-    02_INTEGRATION_INVENTORY: 1200
-    03_OPERATIONS_PLAYBOOK: 1200
+  - name: 03_DATA_FLOWS_AND_LINEAGE
+    phase2_sections:
+      - DATA_FLOWS
+      - TRANSFORMATION_DETAIL
+      - SOURCE_SQL
+      - SCHEMA_DICTIONARY
+      - EXTERNAL_SYSTEMS
+    required_sections:
+      - Data Flow
+      - Lineage
+      - Transformation
+      - Validation
 
-steps:
-  - id: generate_docs
-    type: harness
+  - name: 04_BUSINESS_RULES_AND_TRANSFORMATIONS
+    phase2_sections:
+      - BUSINESS_RULES
+      - TRANSFORMATION_DETAIL
+      - SOURCE_SQL
+      - CUSTOM_CODE
+    required_sections:
+      - Business Rules
+      - Transformation
+      - Hardcoded Values
+      - Impact
 
-certification:
-  provenance: swap-pack-starter
+  - name: 05_RUNTIME_CONFIG_AND_EXTERNALS
+    phase2_sections:
+      - EXTERNAL_SYSTEMS
+      - ENVIRONMENT_CONFIG
+      - SCHEDULING
+    required_sections:
+      - Runtime Config
+      - External Systems
+      - Credentials
+      - Environment
+
+  - name: 06_OPERATIONS_TESTING_AND_DEBUGGING
+    phase2_sections:
+      - SCHEDULING
+      - ERROR_HANDLING
+      - ENVIRONMENT_CONFIG
+      - EXTERNAL_SYSTEMS
+      - RISK_FLAGS
+    required_sections:
+      - Run
+      - Debug
+      - Verify
+      - Recovery
+      - Testing
+
+  - name: 07_QUALITY_SECURITY_RISK_SCORECARD
+    phase2_sections:
+      - ERROR_HANDLING
+      - EXTERNAL_SYSTEMS
+      - ENVIRONMENT_CONFIG
+      - SOURCE_SQL
+      - CUSTOM_CODE
+      - RISK_FLAGS
+    required_sections:
+      - Score
+      - Confidence
+      - Evidence
+      - Red Flags
+      - Quick Wins
+      - Unknowns
+
+  - name: 08_CHANGE_PLAYBOOK
+    phase2_sections:
+      - BUSINESS_RULES
+      - TRANSFORMATION_DETAIL
+      - SCHEDULING
+      - ENVIRONMENT_CONFIG
+      - CROSS_GROUP_REFS
+      - RISK_FLAGS
+    required_sections:
+      - Change Impact
+      - Inspect
+      - Test
+      - Rollback
+
+  - name: 09_EXECUTIVE_SUMMARY
+    required_sections:
+      - Executive Risk Summary
+      - Modernisation Priorities
+      - Integration Health Scorecard
+      - Confidence and Limitations
+      - Recommended Next Actions
+
+# The built-in path applies no audience directives -- presentation comes
+# from the request (the Style layer) or from the document templates.
+# Uncomment to pin it in the pack instead:
+#
+# audience:
+#   roles: [Integration engineer]
+#   tone: neutral
+#   technical_depth: deep
+#   output_organization: sectioned

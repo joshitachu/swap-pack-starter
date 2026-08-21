@@ -1,61 +1,46 @@
-# Swap Pack Starter
+# Nexus Main Pack
 
-This repository is a starter kit for an IntoData Swap Pack.
+This directory is the living, editable representation of the documentation behavior used by the Nexus legacy custom harness.
 
-A Swap Pack controls how project documentation is generated. The platform uses
-the runtime pack files during generation, while the authoring files help a human
-and an AI coding assistant customize the pack safely.
+It is intended to be the foundation pack that users copy when they want to create a specialized Swap Pack. The platform still owns scanning, evidence extraction, validation, orchestration, retries, and publication. This pack exposes the editable prompt and document contract.
 
-This starter is intended to be published as a public GitHub template repository.
-Admins can clone it, create a branch, tune the prompts with Codex or Claude, and
-then either push that branch or upload a ZIP through the IntoData dashboard.
+## Runtime layout
 
-## Nexus main pack
+- `plugin.yaml` declares the phases and standard document set.
+- `prompts/templates/` contains full replacements for the built-in prompt templates.
+- `prompts/phase2.md`, `prompts/scorecard.md`, and `prompts/phase3.md` mirror the built-in phase preambles.
+- `prompts/docs/` contains the document-specific instructions used for each standard output.
+- `prompts/phase2_platform_sections/` contains platform-specific Phase 2 section guidance.
+- `reference/` preserves the platform-owned guides, scoring material, reference documents, source catalog, and living-document patch prompts that contribute to legacy generation but are not all direct pack override slots.
+- `.codex/skills/tune-swap-pack/` and `.claude/commands/tune-pack.md` are optional authoring helpers; Nexus treats them as inert text when the pack is uploaded.
 
-[`nexus-main-pack/`](nexus-main-pack/) is the living, editable representation
-of the current Nexus legacy documentation-generation behavior. Copy that
-directory when you want the complete standard document set and prompt surface
-as a starting point. The smaller pack at the repository root remains a minimal
-starter for authors who do not need the full baseline.
+## Generation order
 
-The main pack includes the exact phase prompt templates, phase preambles,
-platform-specific Phase 2 section guidance, per-document instructions, and a
-source map showing when each prompt is rendered. Its `reference/` directory
-also preserves platform-owned guides and scoring inputs that are injected by
-the server rather than read as direct pack overrides.
+1. Phase 1 investigation renders `prompts/templates/phase1_extraction.md` by default. Scanner evidence is substituted directly into `${CONTENT}`.
+2. Phase 2 renders `prompts/templates/phase2_claims.md` for each bounded evidence task. The older `phase2_analysis.md` remains included for bounded and compatibility paths.
+3. Phase 2.6 optionally renders `prompts/templates/scorecard.md`. The Nexus default currently skips the LLM scorecard and writes a deterministic omitted-scorecard marker.
+4. Phase 2.8 and the evidence-quality gate are deterministic and make no model calls.
+5. Phase 3 renders `prompts/templates/phase3_doc.md` once per standard document. The optional `10_UNIT_REFERENCE` prompt is included but not declared because per-unit dossiers are disabled by default.
+6. Phase 3.7 renders `prompts/templates/phase37_business_topology.md` and requests grounded JSON.
+7. Phase 4 validates and publishes without a model call.
 
-## Runtime Files
+See `SOURCE_MAP.md` for the exact source-to-runtime mapping and override behavior.
 
-- `plugin.yaml` defines the pack name, version, generation phases, document set,
-  quality gates, and runner steps.
-- `prompts/investigation.md` guides evidence investigation.
-- `prompts/phase2.md` guides group analysis.
-- `prompts/scorecard.md` guides quality and risk scoring.
-- `prompts/phase3.md` guides document writing.
-- `prompts/docs/*.md` gives per-document instructions.
-- `examples/*.md` gives style and structure examples.
+## Customizing
 
-## Authoring Files
+Start with the smallest relevant edit:
 
-- `AGENTS.md` tells AI coding agents how to work in this pack.
-- `.codex/skills/tune-swap-pack/SKILL.md` gives Codex a local tuning workflow.
-- `.claude/commands/tune-pack.md` gives Claude Code a similar workflow.
+- Change `prompts/docs/<DOC_NAME>.md` to tune one output.
+- Change `prompts/phase3.md` to tune writing across every document.
+- Change `prompts/templates/phase2_claims.md` to change the active Phase 2 JSON claim contract.
+- Change `plugin.yaml` to change the document set or whether a phase runs.
 
-The platform treats these authoring files as text. It does not execute local
-skills, commands, or scripts from an uploaded pack.
+Preserve factual grounding. Prompts must never ask the model to invent systems, fields, routes, credentials, schedules, owners, SLAs, or runtime behavior.
 
-## Customize
+## Packaging
 
-1. Edit `plugin.yaml` when the document set, phase behavior, or quality gates
-   should change.
-2. Edit `prompts/phase2.md` when analysis is missing the facts you want.
-3. Edit `prompts/phase3.md` when the writing style or evidence rules should
-   change across all docs.
-4. Edit `prompts/docs/*.md` when one document needs specific sections or focus.
-5. Update `version` in `plugin.yaml` before uploading a new release.
+Zip the repository contents so that `plugin.yaml` is at the ZIP root. Do not wrap the repository in an additional parent directory.
 
-## Upload
+## Versioning
 
-Zip this directory with `plugin.yaml` at the zip root, then upload it in the
-dashboard under Swap Packs. You can also push the pack to GitHub and register
-the repository URL from the dashboard.
+Increment `version` in `plugin.yaml` whenever runtime behavior changes.

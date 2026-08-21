@@ -6,7 +6,9 @@ Use this command inside a cloned IntoData Swap Pack.
 2. Ask the admin what audience, document set, and style they want.
 3. Edit `plugin.yaml` only when the document set, phase policy, version, or
    quality gates need to change.
-4. Edit `prompts/phase2.md` when the generated docs are missing facts.
+4. Edit `prompts/templates/phase2_claims.md` when the active evidence-claim
+   pass is missing facts; edit `prompts/phase2.md` only for the compatibility
+   analysis preamble.
 5. Edit `prompts/phase3.md` when all generated docs need a writing or evidence
    behavior change.
 6. Edit `prompts/docs/<DOC_NAME>.md` for document-specific sections and focus.
