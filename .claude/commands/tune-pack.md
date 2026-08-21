@@ -9,6 +9,8 @@ Use this command inside a cloned IntoData Swap Pack.
 4. Edit `prompts/templates/phase2_claims.md` when the active evidence-claim
    pass is missing facts; edit `prompts/phase2.md` only for the compatibility
    analysis preamble.
+   Put platform-specific additions in `prompts/extensions/platforms/<platform>.md`;
+   never create the forbidden replacement path `prompts/phase2_platform_sections/`.
 5. Edit `prompts/phase3.md` when all generated docs need a writing or evidence
    behavior change.
 6. Edit `prompts/docs/<DOC_NAME>.md` for document-specific sections and focus.

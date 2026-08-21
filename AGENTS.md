@@ -9,6 +9,7 @@ This directory is the canonical editable foundation for Nexus legacy documentati
 - Never add customer source, credentials, secrets, tokens, private URLs, or generated customer documents.
 - Treat `prompts/templates/` as full low-level prompt replacements.
 - Treat `prompts/docs/` as document-specific instructions.
+- Treat Nexus platform analysis as immutable. Never create `prompts/phase2_platform_sections/`; use `prompts/extensions/platforms/<platform>.md` only for additive guidance.
 - Keep `reference/` synchronized with the corresponding Nexus source when updating the baseline.
 - Increment the manifest version when runtime prompt behavior changes.
 

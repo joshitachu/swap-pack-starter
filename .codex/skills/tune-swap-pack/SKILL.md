@@ -21,6 +21,7 @@ Use this skill when working inside a cloned or unzipped IntoData Swap Pack.
    - `plugin.yaml` for document set, phase policy, version, and quality gates
    - `prompts/templates/phase2_claims.md` for the active evidence-claim contract
    - `prompts/phase2.md` for the compatibility analysis preamble
+   - `prompts/extensions/platforms/<platform>.md` for additive platform guidance; never replace Nexus's platform guide
    - `prompts/phase3.md` for global writing behavior
    - `prompts/docs/<DOC_NAME>.md` for one document's instructions
 5. Validate by checking:
@@ -36,3 +37,4 @@ Use this skill when working inside a cloned or unzipped IntoData Swap Pack.
 - Do not put secrets in prompts or examples.
 - Keep generated Markdown requirements ASCII-compatible unless told otherwise.
 - Prefer explicit evidence instructions over style-only prompt changes.
+- Never create `prompts/phase2_platform_sections/`; Nexus rejects platform-analysis replacement files.

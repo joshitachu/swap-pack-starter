@@ -12,7 +12,7 @@
 # Every section you remove is analysis budget you stop spending.
 
 name: nexus-main-pack
-version: 1.0.0
+version: 1.1.0
 
 # Required for a branch of the pack repository to be registerable: the
 # governance config matches this against the trusted source's provenance,
